@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f2e9">
+  <meta name="description" content="Morrow Coffee — thoughtfully sourced coffee and a little more room to breathe.">
+  <title>Morrow Coffee — Take the morning slowly</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f2e9;
+      --ink: #20352b;
+      --muted: #667166;
+      --orange: #e86c42;
+      --line: rgba(32, 53, 43, .16);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .page-shell {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: 0 7.1%;
+    }
+
+    .site-header {
+      position: relative;
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -.07em;
+    }
+
+    .brand-mark {
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 50% 50% 50% 8px;
+      background: var(--orange);
+      color: var(--paper);
+      font: 16px var(--serif);
+      transform: rotate(-12deg);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(22px, 3.2vw, 48px);
+      color: #4b5a4f;
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    .nav-links a:not(.nav-cta):hover { color: var(--orange); }
+
+    .nav-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 10px 15px;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .nav-cta {
+      padding: 12px 19px;
+      border: 1px solid var(--ink);
+      border-radius: 99px;
+      color: var(--ink);
+      transition: background .2s, color .2s;
+    }
+
+    .nav-cta:hover { background: var(--ink); color: var(--paper); }
+
+    .hero {
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 5%;
+      padding: 64px 0 82px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 26px;
+      color: var(--orange);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      max-width: 560px;
+      margin: 0;
+      font: 400 clamp(58px, 7.2vw, 102px)/.99 var(--serif);
+      letter-spacing: -.065em;
+    }
+
+    h1 em { color: var(--orange); font-weight: 400; }
+
+    .hero-copy {
+      max-width: 370px;
+      margin: 29px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 22px;
+      border-radius: 99px;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+
+    .button:hover { background: #355342; transform: translateY(-2px); }
+    .button .arrow { font-size: 17px; line-height: 0; }
+
+    .text-link {
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 450px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border-radius: 48% 48% 4px 4px;
+      background:
+        radial-gradient(ellipse at 50% 56%, rgba(245, 196, 128, .82) 0 20%, transparent 20.5%),
+        radial-gradient(ellipse at 51% 56%, #f5e7cc 0 29%, transparent 29.5%),
+        linear-gradient(145deg, #d6a467, #f1c994 52%, #d78a56);
+    }
+
+    .hero-art::before {
+      position: absolute;
+      width: 85%;
+      height: 85%;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .sun {
+      position: absolute;
+      top: 12%;
+      right: 17%;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #f6e8cc;
+      box-shadow: 0 0 0 12px rgba(246,232,204,.16), 0 0 0 25px rgba(246,232,204,.10);
+    }
+
+    .cup {
+      position: relative;
+      z-index: 1;
+      width: clamp(190px, 25vw, 290px);
+      aspect-ratio: 1.12 / 1;
+      margin-top: 24px;
+      border-radius: 14% 14% 34% 34%;
+      background: linear-gradient(110deg, #f8f2e6 0%, #fffaf0 42%, #e6d9c3 100%);
+      box-shadow: 16px 27px 32px rgba(92,54,24,.2), inset -13px -9px 16px rgba(120,86,52,.1);
+    }
+
+    .cup::before {
+      position: absolute;
+      top: -12%;
+      left: -3%;
+      width: 106%;
+      height: 24%;
+      border-radius: 50%;
+      background: #fffaf0;
+      box-shadow: inset 0 -7px 0 #d9c6a9;
+      content: "";
+    }
+
+    .cup::after {
+      position: absolute;
+      top: 25%;
+      right: -25%;
+      width: 31%;
+      height: 41%;
+      border: 17px solid #eee4d2;
+      border-left: 0;
+      border-radius: 0 50% 50% 0;
+      content: "";
+    }
+
+    .coffee {
+      position: absolute;
+      z-index: 2;
+      top: -7%;
+      left: 8%;
+      width: 84%;
+      height: 17%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 48% 44%, #dfb985 0 13%, #f1dfc2 14% 20%, #7a4930 21% 100%);
+    }
+
+    .art-label {
+      position: absolute;
+      right: 8%;
+      bottom: 8%;
+      color: rgba(32,53,43,.76);
+      font: italic 15px var(--serif);
+      transform: rotate(-8deg);
+    }
+
+    .floating-note {
+      position: absolute;
+      top: 19%;
+      left: 8%;
+      color: rgba(32,53,43,.7);
+      font: italic 14px var(--serif);
+      transform: rotate(-12deg);
+    }
+
+    .ticker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: #6b756a;
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .ticker span:nth-child(even) { color: var(--orange); font-size: 14px; }
+
+    .menu-section {
+      padding: 105px 0 112px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 36px;
+    }
+
+    .section-heading .eyebrow { margin-bottom: 15px; }
+
+    h2 {
+      margin: 0;
+      font: 400 clamp(38px, 5vw, 62px)/1.05 var(--serif);
+      letter-spacing: -.055em;
+    }
+
+    .section-heading > p {
+      max-width: 280px;
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .menu-card {
+      padding: 12px 12px 18px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(32,53,43,.08); }
+
+    .menu-visual {
+      height: 190px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #e8dfcc;
+    }
+
+    .menu-card:nth-child(2) .menu-visual { background: #d7dfcd; }
+    .menu-card:nth-child(3) .menu-visual { background: #ead5c5; }
+
+    .bean {
+      position: relative;
+      width: 83px;
+      height: 112px;
+      border-radius: 50% 50% 46% 46%;
+      background: linear-gradient(120deg, #926044, #503324 70%);
+      box-shadow: 14px 15px 20px rgba(43,31,20,.17);
+      transform: rotate(38deg);
+    }
+
+    .bean::after {
+      position: absolute;
+      top: 7%;
+      left: 48%;
+      width: 2px;
+      height: 86%;
+      border-radius: 50%;
+      background: #d5ab7c;
+      content: "";
+      transform: rotate(8deg);
+    }
+
+    .glass {
+      position: relative;
+      width: 86px;
+      height: 112px;
+      border: 3px solid rgba(255,255,255,.75);
+      border-top: 0;
+      border-radius: 5px 5px 25px 25px;
+      background: linear-gradient(to top, #77916d 0 53%, #f4e8d0 54% 76%, #a87955 77%);
+      transform: rotate(-5deg);
+    }
+
+    .pastry {
+      width: 150px;
+      height: 82px;
+      border-radius: 50% 50% 38% 38%;
+      background: repeating-linear-gradient(110deg, transparent 0 18px, rgba(125,68,31,.2) 19px 22px), linear-gradient(#e7ae65, #ba713b);
+      box-shadow: 0 17px 20px rgba(70,42,23,.18);
+      transform: rotate(-9deg);
+    }
+
+    .menu-info {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 4px 0;
+    }
+
+    .menu-info h3 {
+      margin: 0;
+      font: 400 21px var(--serif);
+      letter-spacing: -.03em;
+    }
+
+    .menu-info span { color: var(--muted); font-size: 11px; }
+
+    .visit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border-radius: 5px;
+      background: #e9e3d6;
+    }
+
+    .visit-copy { padding: clamp(34px, 6vw, 78px); }
+    .visit-copy .eyebrow { margin-bottom: 18px; }
+    .visit-copy h2 { max-width: 430px; }
+    .visit-copy p:not(.eyebrow) {
+      max-width: 340px;
+      margin: 20px 0 26px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .visit-art {
+      min-height: 350px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 72%, rgba(255,255,255,.3) 0 18%, transparent 18.5%),
+        linear-gradient(145deg, #b6c0a2, #889a7b);
+    }
+
+    .visit-art span {
+      color: rgba(246,242,233,.88);
+      font: italic clamp(30px, 4vw, 54px) var(--serif);
+      letter-spacing: -.05em;
+      transform: rotate(-8deg);
+    }
+
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 38px 0;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .footer-note { letter-spacing: .08em; }
+    .social-link { border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+
+    @media (max-width: 760px) {
+      .page-shell { padding-right: 6%; padding-left: 6%; }
+      .site-header { min-height: 76px; }
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        z-index: 5;
+        top: calc(100% + 8px);
+        right: 0;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        min-width: 190px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper);
+        box-shadow: 0 12px 30px rgba(32,53,43,.12);
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-links a:not(.nav-cta) { display: block; padding: 12px; }
+      .nav-links .nav-cta { margin-top: 5px; text-align: center; }
+      .nav-cta { padding: 10px 15px; }
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 44px;
+        padding: 68px 0 58px;
+      }
+      h1 { max-width: 540px; font-size: clamp(62px, 13vw, 92px); }
+      .hero-art { min-height: 390px; margin: 0 5%; }
+      .cup { width: min(58vw, 255px); }
+      .ticker { flex-wrap: wrap; justify-content: center; padding: 17px 0; }
+      .ticker span:nth-child(n+6) { display: none; }
+      .menu-section { padding: 76px 0; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .section-heading > p { max-width: 390px; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .menu-card:last-child { display: none; }
+      .menu-visual { height: 155px; }
+      .visit { grid-template-columns: 1fr; }
+      .visit-art { min-height: 230px; }
+    }
+
+    @media (max-width: 440px) {
+      .hero-art { min-height: 320px; margin: 0; }
+      .floating-note { top: 14%; left: 5%; }
+      .menu-grid { gap: 10px; }
+      .menu-card { padding: 8px 8px 13px; }
+      .menu-visual { height: 130px; }
+      .menu-info { align-items: start; flex-direction: column; gap: 5px; padding-top: 13px; }
+      .site-footer { align-items: start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Morrow Coffee home">
+        <span class="brand-mark" aria-hidden="true">m</span>
+        <span>morrow</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav class="nav-links" id="main-nav" aria-label="Main navigation">
+        <a href="about.html">Our story</a>
+        <a href="menu.html">The menu</a>
+        <a href="visit.html">Find us</a>
+        <a class="nav-cta" href="visit.html">Come on in <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="story">
+        <div class="hero-content">
+          <p class="eyebrow">Good coffee, good company</p>
+          <h1>Take the morning <em>slowly.</em></h1>
+          <p class="hero-copy">A neighborhood coffee house for first sips, long chats, and everything in between. Made with care, served without a rush.</p>
+          <div class="hero-actions">
+            <a class="button" href="menu.html">Explore the menu <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="text-link" href="about.html">A little about us</a>
+          </div>
+        </div>
+        <div class="hero-art" role="img" aria-label="A warm cup of coffee beneath the morning sun">
+          <span class="sun" aria-hidden="true"></span>
+          <span class="floating-note" aria-hidden="true">made for this moment</span>
+          <div class="cup" aria-hidden="true"><span class="coffee"></span></div>
+          <span class="art-label" aria-hidden="true">every day, a fresh start</span>
+        </div>
+      </section>
+
+      <div class="ticker" aria-label="Our coffee values">
+        <span>Thoughtfully sourced</span><span aria-hidden="true">✳</span>
+        <span>Always made fresh</span><span aria-hidden="true">✳</span>
+        <span>Room for everyone</span><span aria-hidden="true">✳</span>
+        <span>A slower kind of morning</span>
+      </div>
+
+      <section class="menu-section" id="menu">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A few morning favorites</p>
+            <h2>Simple things, <em style="color: var(--orange);">done well.</em></h2>
+          </div>
+          <p>Good ingredients don't need much fuss. Here's a taste of what's waiting at the counter.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-visual" role="img" aria-label="Illustration of a roasted coffee bean"><span class="bean" aria-hidden="true"></span></div>
+            <div class="menu-info"><h3>The daily pour</h3><span>Our house filter · $4</span></div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-visual" role="img" aria-label="Illustration of an iced coffee"><span class="glass" aria-hidden="true"></span></div>
+            <div class="menu-info"><h3>Little cloud</h3><span>Oat milk latte · $5.5</span></div>
+          </article>
+          <article class="menu-card">
+            <div class="menu-visual" role="img" aria-label="Illustration of a freshly baked pastry"><span class="pastry" aria-hidden="true"></span></div>
+            <div class="menu-info"><h3>Morning bun</h3><span>Baked here daily · $4.5</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="visit" id="visit">
+        <div class="visit-copy">
+          <p class="eyebrow">Your table is waiting</p>
+          <h2>A small pause in a busy day.</h2>
+          <p>Find us on the sunny corner of Willow and 8th. Bring a book, bring a friend, or just bring yourself.</p>
+          <a class="button" href="mailto:hello@morrow.coffee">Say hello <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="visit-art" role="img" aria-label="The words take your time on a soft green background">
+          <span aria-hidden="true">take your time</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="index.html" aria-label="Morrow Coffee home">
+        <span class="brand-mark" aria-hidden="true">m</span><span>morrow</span>
+      </a>
+      <span class="footer-note">Coffee for the in-between moments.</span>
+      <a class="social-link" href="https://instagram.com" aria-label="Visit Morrow Coffee on Instagram">Instagram ↗</a>
+      <span>© 2026 Morrow Coffee</span>
+    </footer>
+  </div>
+  <script src="script.js" defer></script>
+</body>
+</html>
